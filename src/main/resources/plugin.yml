@@ -1,13 +1,11 @@
 name: DiggusMaximusBukkit
 version: '${version}'
+api-version: '1.21.11'
 main: cx.rain.mc.diggus_maximus_bukkit.DiggusMaximusBukkit
-api-version: 1.21
 author: qyl27
 prefix: DiggusMaximusBukkit
-description: A bukkit server implementation for fabric mod DiggusMaximus.
+description: A bukkit server implementation for the mod DiggusMaximus Reborn.
 load: POSTWORLD
-depend:
-  - ProtocolLib
 permissions:
   diggusmaximus.use:
     default: true

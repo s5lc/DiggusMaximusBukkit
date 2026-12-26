@@ -1,38 +1,58 @@
+# Allow players to excavate.
+enabled: true
+
+# Excavate when a player breaks a block while sneaking, even without the mod installed.
+sneakToExcavate: false
+
+# Blocks per excavation, including the one broken by hand.
 maxMineCount: 40
+
+# Only blocks closer than this, so 11 reaches 10 blocks away.
 maxDistance: 11
 
-# Should mine diagonally(DFS). Otherwise will BFS.
+# Spread to the 26 surrounding blocks. Otherwise, only to the 6 adjacent blocks.
 diagonallyMine: true
 
 # Automatically collect drops into players' inventory.
 autoPickup: true
 
-# Damage tool.
+# Damage tool. The block broken by hand always does.
 damageTool: true
 # Stop excavate before tool break.
 dontBreakTool: true
 # Stop excavate after tool break.
 stopAfterToolBreak: true
 
+# Cause hunger for the excavated blocks, like breaking them by hand.
+causePlayerExhaustion: true
+exhaustionMultiplier: 1.0
+
 # Shape excavation support.
 enableShape: true
 
-# Shape excavation ignore block type.
+# Shape excavation ignore block type. matchBlockState and customGroup do not apply then.
 shapeIgnoresBlockMismatch: true
 
-# Prevent tool mismatch.
+# Only excavate the blocks with the same block state as the start block, e.g. only fully grown crops.
+# Accepts material names and tags like "#minecraft:crops".
+matchBlockState:
+  - '#minecraft:crops'
+
+# Only excavate blocks the held tool is right for. Blocks that need no tool, like logs and dirt, are always allowed.
 requireToolMatches: false
+# More tools to allow. Only used when requireToolMatches is true.
 customToolsMatch:
   # Tool Material:
-  #  - Block Material
+  #  - Block Material or '#tag'
+# Blocks in the same group are excavated together. matchBlockState is not checked between different blocks.
 
-# Group for excavating.
 customGroup:
   # GroupName:
-  #  - Block Material
+  #  - Block Material or '#tag'
 
+# Blocks that will not be excavated. Accepts material names and tags like "#minecraft:logs".
 blocklist: []
 
-# Allowlist have a higher priority than blocklist.
+# When enabled, only the blocks in the allowlist will be excavated, and the blocklist is ignored.
 enableAllowList: false
 allowlist: []

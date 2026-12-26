@@ -1,0 +1,25 @@
+name: Build check
+on:
+  push:
+    paths:
+      - .github/workflows/*
+      - src/**/*
+      - gradle/**
+      - build.gradle
+      - gradle.properties
+      - settings.gradle
+  pull_request:
+    paths:
+      - .github/workflows/*
+      - src/**/*
+      - gradle/**
+      - build.gradle
+      - gradle.properties
+      - settings.gradle
+  workflow_dispatch:
+
+jobs:
+  build:
+    uses: ./.github/workflows/build.yml
+    with:
+      upload-artifacts: false
